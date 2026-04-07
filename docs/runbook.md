@@ -22,12 +22,13 @@ Workflow: [.github/workflows/ci.yml](.github/workflows/ci.yml) (runs on push/PR 
 |-------|----------------|
 | Frontend lint | `npm run lint` |
 | Frontend typecheck | `npm run typecheck` |
-| Frontend unit tests | `npm run test` (Vitest) |
+| Frontend unit tests | `npm run test` (Vitest); deps via `npm ci` |
 | Backend lint | `ruff check .` |
 | Backend typecheck | `mypy app` |
 | Backend unit tests | `pytest tests/unit` |
+| Backend integration | Service `postgres:15`, `DATABASE_URL` → `127.0.0.1:5432`, `alembic upgrade head`, then `pytest tests/integration` |
 
-**Not in CI yet:** integration tests (`pytest` under `tests/integration`) need PostgreSQL; run them locally against docker-compose or add a job with a `postgres` service later.
+Run integration tests locally: start Postgres (`docker compose up -d postgres`), set `DATABASE_URL` to match, migrate, then `PYTHONPATH=. pytest tests/integration -q`.
 
 If a `develop` branch is actively used, mirror the same rules on `develop`.
 
