@@ -1,8 +1,13 @@
-import { Outlet, ScrollRestoration } from "react-router-dom";
+import { Suspense } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { RouteFallback } from "@/components/shared/RouteFallback";
 import { TopNav } from "./TopNav";
 import { Footer } from "./Footer";
 
 export function MarketingLayout() {
+  const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -11,14 +16,15 @@ export function MarketingLayout() {
       >
         Skip to content
       </a>
-      <TopNav />
+      {!isHomePage && <TopNav />}
       <main id="main-content" className="flex-1">
-        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">
-          <Outlet />
+        <div className={isHomePage ? "w-full" : "mx-auto w-full max-w-7xl px-4 py-8 md:py-10"}>
+          <Suspense fallback={<RouteFallback />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
       <Footer />
-      <ScrollRestoration />
     </div>
   );
 }

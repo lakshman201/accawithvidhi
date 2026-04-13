@@ -166,4 +166,56 @@ describe("CheckoutPage", () => {
     await screen.findByText(/server busy/i);
     expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
   });
+
+  it("shows skeleton when auth is still loading", () => {
+    mockedUseAuth.mockReturnValue({ ...authDefaults(), authenticated: false, loading: true });
+    mockedFetchCourse.mockResolvedValue(courseDetailFixture());
+    renderCheckout("/courses/acca-f1/checkout");
+    expect(document.querySelector(".animate-pulse")).toBeTruthy();
+  });
+
+  it("surfaces mock order payloads missing gateway fields", async () => {
+    const user = userEvent.setup();
+    const course = courseDetailFixture({ is_enrolled: false });
+    mockedFetchCourse.mockResolvedValue(course);
+    mockedCreateOrder.mockResolvedValue({
+      order_id: 1,
+      gateway: "mock",
+      gateway_order_id: "gw",
+      amount: "1",
+      currency: "INR",
+      status: "created",
+      debug_gateway_payment_id: "",
+      debug_signature: "",
+    });
+
+    renderCheckout("/courses/acca-f1/checkout");
+    await screen.findByRole("button", { name: /continue to payment/i });
+    await user.click(screen.getByRole("button", { name: /continue to payment/i }));
+    await screen.findByText(/mock checkout payload missing/i);
+  });
+
+  it("shows verification errors from the mock gateway", async () => {
+    const user = userEvent.setup();
+    const course = courseDetailFixture({ is_enrolled: false });
+    mockedFetchCourse.mockResolvedValue(course);
+    mockedCreateOrder.mockResolvedValue({
+      order_id: 7,
+      gateway: "mock",
+      gateway_order_id: "gw-1",
+      amount: "99.00",
+      currency: "INR",
+      status: "created",
+      debug_gateway_payment_id: "pay_x",
+      debug_signature: "sig_x",
+    });
+    mockedVerify.mockRejectedValue(new Error("sig mismatch"));
+
+    renderCheckout("/courses/acca-f1/checkout");
+    await screen.findByRole("button", { name: /continue to payment/i });
+    await user.click(screen.getByRole("button", { name: /continue to payment/i }));
+    await screen.findByRole("button", { name: /complete mock payment/i });
+    await user.click(screen.getByRole("button", { name: /complete mock payment/i }));
+    await screen.findByText(/sig mismatch/i);
+  });
 });

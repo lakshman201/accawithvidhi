@@ -1,4 +1,6 @@
-import { Outlet, ScrollRestoration } from "react-router-dom";
+import { Suspense } from "react";
+import { Outlet } from "react-router-dom";
+import { RouteFallback } from "@/components/shared/RouteFallback";
 import { TopNav } from "./TopNav";
 
 export function StudyLayout() {
@@ -12,9 +14,10 @@ export function StudyLayout() {
       </a>
       <TopNav compact />
       <div className="flex min-h-0 flex-1 flex-col">
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
       </div>
-      <ScrollRestoration />
     </div>
   );
 }

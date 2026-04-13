@@ -1,8 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { MarketingLayout } from "@/components/layout/MarketingLayout";
 import { StudyLayout } from "@/components/layout/StudyLayout";
-import { Skeleton } from "@/components/ui/skeleton";
 
 const HomePage = lazy(async () => {
   const m = await import("@/pages/HomePage");
@@ -45,20 +44,9 @@ const NotFoundPage = lazy(async () => {
   return { default: m.NotFoundPage };
 });
 
-function PageFallback() {
-  return (
-    <div className="space-y-4 p-4">
-      <Skeleton className="h-10 w-2/3" />
-      <Skeleton className="h-6 w-1/2" />
-      <Skeleton className="h-40 w-full" />
-    </div>
-  );
-}
-
 function App() {
   return (
     <BrowserRouter>
-      <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route element={<MarketingLayout />}>
             <Route index element={<HomePage />} />
@@ -78,7 +66,6 @@ function App() {
 
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>
-      </Suspense>
     </BrowserRouter>
   );
 }
