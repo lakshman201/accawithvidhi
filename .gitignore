@@ -1,0 +1,27 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+node_modules/
+dist/
+.vite/
+coverage/
+htmlcov/
+
+# Frontend test outputs
+frontend/test-results/
+frontend/playwright-report/
+*.log
+
+# OS files
+*.swp
+*.swo
+*~

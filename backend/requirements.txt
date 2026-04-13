@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+sqlalchemy
+greenlet
+alembic
+asyncpg
+psycopg2-binary
+ruff
+mypy
+pytest
+httpx
+argon2-cffi
+PyJWT
+email-validator
