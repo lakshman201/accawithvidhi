@@ -326,9 +326,9 @@ export function HomePage() {
               <div className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full transition-all duration-500 hover:scale-110 hover:rotate-6 ${isDark ? "bg-[#1C2430]" : "bg-[#FFFFE3]"}`}>
                 <item.icon className="h-9 w-9 text-[#2a2a2a]" />
               </div>
-              <h2 className={`mt-8 font-heading text-[34px] font-medium leading-tight ${isDark ? "text-[#EFF4F9]" : "text-[#111]"}`}>{item.title}</h2>
+              <h2 className={`mt-8 font-heading text-[22px] font-medium leading-tight ${isDark ? "text-[#EFF4F9]" : "text-[#111]"}`}>{item.title}</h2>
               <div className={`mx-auto mt-5 h-[3px] w-12 ${isDark ? "bg-[#778DA3]" : "bg-[#e1e1e1]"}`} />
-              <p className={`mt-5 text-lg ${isDark ? "text-[#C6D3E0]" : "text-[#5b5b5b]"}`}>{item.description}</p>
+              <p className={`mt-5 text-[18px] ${isDark ? "text-[#C6D3E0]" : "text-[#5b5b5b]"}`}>{item.description}</p>
             </article>
           ))}
         </div>
@@ -370,7 +370,19 @@ export function HomePage() {
                 <p className={`text-lg leading-relaxed animate-fade-in-up ${isDark ? "text-white/90" : "text-muted-foreground"}`}>
                   AccawithVidhi is a premier online learning platform dedicated to helping students achieve success in their ACCA examinations. Founded in 2021, we have grown to become a trusted resource for over 15,000 students worldwide, offering comprehensive study materials, expert guidance, and proven strategies for exam success.
                 </p>
-                <div className="space-y-6">
+                {/* Buttons */}
+                <div className="flex items-center gap-6 mt-8">
+                  <button className="text-white-700 flex items-center gap-2 hover:underline">
+                    KNOW MORE →
+                  </button>
+
+                  <button className="bg-red-500 text-white px-6 py-3 rounded-full shadow-md hover:bg-red-600 transition">
+                    DOWNLOAD BROCHURE ⬇
+                  </button>
+                </div>
+                
+              
+                {/*<div className="space-y-6">
                   {[
                     { icon: Award, color: "gold", title: "Expert Faculty", desc: "Learn from ACCA-qualified instructors with years of teaching experience" },
                     { icon: Library, color: "purple", title: "Comprehensive Resources", desc: "Access to study materials, practice questions, and revision guides" },
@@ -398,7 +410,7 @@ export function HomePage() {
                       </div>
                     </div>
                   ))}
-                </div>
+                </div>*/}
               </div>
               <div className="relative animate-fade-in-up">
                 <div className={`aspect-square max-w-md mx-auto rounded-2xl overflow-hidden relative ${isDark ? "bg-white/10" : "bg-white/50"} backdrop-blur-sm border border-white/20`}>
@@ -419,6 +431,9 @@ export function HomePage() {
             </div>
           </div>
         </section>
+        
+  
+      
 
         {/* Section Divider */}
         <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]" : "bg-white"}`}>
@@ -428,7 +443,7 @@ export function HomePage() {
         </div>
 
         {/* Mission & Journey Section */}
-        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
+       {/*} <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
             ? "bg-[#1c2f5e]/80" 
             : "bg-gradient-to-br from-[#6D8196]/5 via-[#7C3AED]/5 to-[#D4AF37]/5"
@@ -461,6 +476,78 @@ export function HomePage() {
               ))}
             </div>
           </div>
+        </section>*/}
+        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${isDark
+            ? "bg-[#1c2f5e]/80"
+            : "bg-gradient-to-br from-[#6D8196]/5 via-[#7C3AED]/5 to-[#D4AF37]/5"
+          }`}>
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className={`absolute top-1/2 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/5"} blur-3xl`} />
+            <div className={`absolute bottom-1/2 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#D4AF37]/5"} blur-3xl`} />
+          </div>
+
+          <div className="mx-auto max-w-7xl px-4 relative z-10">
+            <div className="grid md:grid-cols-2 gap-12">
+              {[
+                {
+                  icon: Target,
+                  title: "Our Mission",
+                  text: "At AccawithVidhi, we help students at every stage. Whether starting out, studying, or preparing for exams, our goal is to provide the support, resources, and community for success.",
+                  color: "gold",
+                },
+                {
+                  icon: TrendingUp,
+                  title: "Our Journey",
+                  text: "Established in 2022, AccawithVidhi began to help students build successful careers. Founded by longtime friends Punya and Tushita, we've grown into a vibrant community offering guidance and resources across multiple platforms.",
+                  color: "purple",
+                },
+              ].map((item, index) => (
+                <div
+                  key={item.title}
+                  className={`space-y-6 p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5" : "bg-white/50"
+                    }`}
+                  style={{ animationDelay: `${index * 0.15}s` }}
+                >
+
+                  {/* ✅ UPDATED PART (icon above heading) */}
+                  <div className="flex flex-col items-start gap-3">
+                    <div
+                      className={`w-12 h-12 rounded-lg flex items-center justify-center transition-all duration-500 hover:scale-110 hover:rotate-6 ${isDark
+                          ? item.color === "gold"
+                            ? "bg-[#D4AF37]/20"
+                            : "bg-[#7C3AED]/20"
+                          : "bg-primary/10"
+                        }`}
+                    >
+                      <item.icon
+                        className={`h-6 w-6 ${isDark
+                            ? item.color === "gold"
+                              ? "text-[#D4AF37]"
+                              : "text-[#7C3AED]"
+                            : "text-primary"
+                          }`}
+                      />
+                    </div>
+
+                    <h2
+                      className={`font-heading text-2xl md:text-3xl font-bold ${isDark ? "text-white" : "text-foreground"
+                        }`}
+                    >
+                      {item.title}
+                    </h2>
+                  </div>
+
+                  {/* Text */}
+                  <p
+                    className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-muted-foreground"
+                      }`}
+                  >
+                    {item.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Section Divider */}
@@ -471,7 +558,7 @@ export function HomePage() {
         </div>
 
         {/* Founders Section - Merged and Enhanced */}
-        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
+        {/*<section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
             ? "bg-gradient-to-br from-[#1c2f5e]/30 via-[#2a4b88]/30 to-[#6D8196]/30" 
             : "bg-gradient-to-br from-[#6D8196]/8 via-[#7C3AED]/8 to-[#D4AF37]/8"
@@ -490,7 +577,7 @@ export function HomePage() {
             
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Vidhi's Card */}
-              <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.1s" }}>
+             {/* <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.1s" }}>
                 <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 rounded-full bg-gradient-to-br from-[#D4AF37]/20 to-[#FDE68A]/20 blur-2xl" />
                 <div className="flex items-start gap-6">
                   <div className={`relative w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
@@ -514,7 +601,7 @@ export function HomePage() {
               </div>
 
               {/* Tushita's Card */}
-              <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.2s" }}>
+             {/* <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.2s" }}>
                 <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 rounded-full bg-gradient-to-br from-[#7C3AED]/20 to-[#D4AF37]/20 blur-2xl" />
                 <div className="flex items-start gap-6">
                   <div className={`relative w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
@@ -539,7 +626,90 @@ export function HomePage() {
               </div>
             </div>
           </div>
+        </section>*/}
+        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${isDark
+            ? "bg-gradient-to-br from-[#1c2f5e]/30 via-[#2a4b88]/30 to-[#6D8196]/30"
+            : "bg-gradient-to-br from-[#6D8196]/8 via-[#7C3AED]/8 to-[#D4AF37]/8"
+          }`}>
+          <div className="mx-auto max-w-7xl px-4 relative z-10">
+
+            {/* Heading */}
+            <div className="text-center mb-16">
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+                Meet Our Founders
+              </h2>
+              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto" />
+            </div>
+
+            {/* Founder 1 (Vidhi) */}
+            <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+
+              {/* Image */}
+              <div className="flex justify-center">
+                <div className={`w-64 h-64 rounded-xl overflow-hidden ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
+                  {/* KEEP YOUR EXISTING CONTENT */}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Users className="h-10 w-10" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Text */}
+              <div>
+                <p className="text-red-500 text-4xl mb-2">“</p>
+
+                <div className="flex flex-wrap gap-2 mb-3">
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#7C3AED]/20 text-[#7C3AED]" : "bg-[#7C3AED]/10 text-[#7C3AED]"}`}>
+                    ACCA Affiliate
+                  </span>
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#FDE68A]/20 text-[#FDE68A]" : "bg-[#FDE68A]/10 text-[#FDE68A]"}`}>
+                    Big Four
+                  </span>
+                </div>
+
+                <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-foreground"}`}>
+                  An ACCA affiliate currently working in one of the Big Four firms, Vidhi brings a wealth of professional knowledge and firsthand experience to our community.
+                </p>
+                
+              </div>
+            </div>
+
+            {/* Founder 2 (Tushita) */}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+
+              {/* Text */}
+              <div>
+                <p className="text-red-500 text-4xl mb-2">“</p>
+
+                <div className="flex flex-wrap gap-2 mb-3">
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#7C3AED]/20 text-[#7C3AED]" : "bg-[#7C3AED]/10 text-[#7C3AED]"}`}>
+                    ACCA Affiliate
+                  </span>
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#D4AF37]/20 text-[#D4AF37]" : "bg-[#D4AF37]/10 text-[#D4AF37]"}`}>
+                    Ex-Big Four
+                  </span>
+                </div>
+
+                <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-foreground"}`}>
+                  An ex-Big Four professional now active stock market trader and ACCA educator, providing unique insights into practical applications of the ACCA qualification.
+                </p>
+                
+                
+              </div>
+
+              {/* Image */}
+              <div className="flex justify-center">
+                <div className={`w-64 h-64 rounded-xl overflow-hidden ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Users className="h-10 w-10" />
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
         </section>
+        
 
         {/* Section Divider */}
         <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/30" : "bg-[#7C3AED]/8"}`}>
@@ -616,7 +786,7 @@ export function HomePage() {
         </div>
 
         {/* Testimonials Section */}
-        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
+        {/*<section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
             ? "bg-gradient-to-br from-[#1c2f5e]/60 via-[#2a4b88]/60 to-[#6D8196]/60" 
             : "bg-gradient-to-br from-[#6D8196]/20 via-[#7C3AED]/20 to-[#D4AF37]/20"
@@ -659,6 +829,88 @@ export function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section> */}
+        <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${isDark
+            ? "bg-gradient-to-br from-[#1c2f5e]/60 via-[#2a4b88]/60 to-[#6D8196]/60"
+            : "bg-gradient-to-br from-[#6D8196]/20 via-[#7C3AED]/20 to-[#D4AF37]/20"
+          }`}>
+
+          {/* Background Blur */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            <div className={`absolute top-0 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
+            <div className={`absolute bottom-0 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
+          </div>
+
+          <div className="mx-auto max-w-7xl px-4 relative z-10">
+
+            {/* Heading */}
+            <div className="text-center mb-12 animate-fade-in-up">
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+                Testimonials
+              </h2>
+              <p className={`text-lg ${isDark ? "text-white/80" : "text-muted-foreground"}`}>
+                What students think of AccawithVidhi
+              </p>
+              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto mt-4" />
+            </div>
+
+            {/* Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { name: "RIYA", text: "I received the planner, the planner is very systematic and amazing. Thank you for providing planner at an affordable cost It's incredibly helpful, and i am grateful for your efforts in supporting ACCA students. Your work is truly appreciated." },
+                { name: "DEEPTHI (AA)", text: "Hearing your explanations step-by-step allowed me to grasp the concepts much more clearly. Your dedication to your students is truly remarkable, and I am incredibly grateful for the time and effort you put into helping me succeed." },
+                { name: "SHIBADITYA (AA)", text: "The lady who has been behind this achievement of mine, is no one but Punya Aggarwal, herself. If it was not for her mock exam and her critical evaluation of my mistakes, I would be sitting again, this quarter, writing AA." },
+                { name: "SONALI (FM)", text: "Just want to appreciate you as a mentor. Thankyou for always being a minute away my doubts. Thanks for being an amazing teacher and teaching and clearing those doubts without making me feel dumb." },
+                { name: "HANAN TABASSUM (PM)", text: "This feels like a dream, I passed PM and SBR. Thank you once again for your encouragement and constructive feedback on all the tests, it made get confident and helped me over come my fear of repeated failing PM." },
+                { name: "SUBRAT (PM)", text: "Thank you tushita for your constant support, finally I got over those nervous 45-49 mark ranges. Though I was expecting a little more but I think I have been awarded based on performance so I'm happy." },
+              ].map((testimonial, index) => (
+
+                <div
+                  key={index}
+                  className={`p-8 rounded-2xl relative backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up shadow-md ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/80"
+                    }`}
+                  style={{ animationDelay: `${index * 0.1}s` }}
+                >
+
+                  {/* Quote */}
+                  <div className={`text-5xl font-serif absolute top-4 left-4 ${isDark ? "text-[#D4AF37]/20" : "text-[#6D8196]/20"
+                    }`}>
+                    ❝
+                  </div>
+
+                  {/* Text */}
+                  <p className={`text-sm leading-relaxed italic ${isDark ? "text-white/90" : "text-gray-700"
+                    } relative z-10 mt-6`}>
+                    {testimonial.text}
+                  </p>
+
+                  {/* Bottom */}
+                  <div className="mt-6 flex items-center gap-3">
+
+                    {/* Avatar */}
+                    <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-sm">
+                      👤
+                    </div>
+
+                    {/* Name + Stars */}
+                    <div>
+                      <p className={`text-sm font-semibold ${isDark ? "text-[#D4AF37]" : "text-[#6D8196]"
+                        }`}>
+                        {testimonial.name}
+                      </p>
+
+                      <div className="text-yellow-400 text-sm">
+                        ★★★★★
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+              ))}
+            </div>
+
           </div>
         </section>
 
