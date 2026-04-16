@@ -94,7 +94,7 @@ export function PlannersPage() {
   ];
 
   return (
-    <div className="pb-8">
+    <div >
       {/* Hero Section - Primary Cream */}
       <section 
         ref={heroRef}
@@ -186,161 +186,213 @@ export function PlannersPage() {
 
       {/* Planners Content Section - Sage Green */}
       <section className={`w-full py-16 px-4 transition-all duration-700 ${
-        isDark 
-          ? "bg-[#232F3E]" 
-          : "bg-[#E8EED4]"
-      }`}>
-        <div className="mx-auto max-w-5xl">
-          {/* Page Title */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-[#B8CCDE]" : "text-[#6D8196]"}`}>
-              BeingACCA March 2026 Attempt Planners
-            </h1>
-            <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-[#C6D3E0]" : "text-[#4A5570]"}`}>
-              What are they and how can they be helpful?
-            </p>
-          </motion.div>
+  isDark 
+    ? "bg-[#232F3E]" 
+    : "bg-[#E8EED4]"
+}`}>
+  <div className="mx-auto max-w-5xl">
 
-          {/* Majors */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <h2 className={`font-heading text-2xl md:text-3xl font-semibold mb-8 text-center ${isDark ? "text-[#EFF4F9]" : "text-[#6D8196]"}`}>
-              Majors
-            </h2>
+    {/* Page Title */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+      className="text-center mb-12"
+    >
+      <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-[#B8CCDE]" : "text-[#6D8196]"}`}>
+        BeingACCA March 2026 Attempt Planners
+      </h1>
+      <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-[#C6D3E0]" : "text-[#4A5570]"}`}>
+        What are they and how can they be helpful?
+      </p>
+    </motion.div>
 
-            {/* Knowledge Level */}
-            <div className="mb-8">
-              <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
-                Knowledge Level Planners
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {knowledgeLevelPlanners.map((planner, index) => (
-                  <motion.div
-                    key={planner.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className={`p-4 rounded-lg border-l-4 ${
-                      isDark 
-                        ? "bg-[#243140] border-[#6D8196]" 
-                        : "bg-white/80 border-[#6D8196]"
-                    }`}
-                  >
-                    <span className={`font-medium ${isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"}`}>
-                      {planner.name}
-                    </span>
-                    {!planner.available && (
-                      <span className={`ml-2 text-xs ${isDark ? "text-[#778DA3]" : "text-[#6D8196]"}`}>
-                        (Coming Soon)
-                      </span>
-                    )}
-                  </motion.div>
-                ))}
+    {/* Majors */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.1 }}
+      viewport={{ once: true }}
+      className="mb-12"
+    >
+      <h2 className={`font-heading text-2xl md:text-3xl font-semibold mb-8 text-center ${isDark ? "text-[#EFF4F9]" : "text-[#6D8196]"}`}>
+        Majors
+      </h2>
+
+      {/* Knowledge Level */}
+      <div className="mb-8">
+        <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
+          Knowledge Level Planners
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {knowledgeLevelPlanners.map((planner, index) => (
+            <motion.div
+              key={planner.name}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              viewport={{ once: true }}
+
+              className={`group relative overflow-hidden p-5 rounded-xl border transition-all duration-500
+              ${
+                isDark
+                  ? "bg-white/5 border-white/10"
+                  : "bg-white/80 border-gray-200"
+              }`}
+            >
+              {/* Glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 
+              bg-gradient-to-r from-transparent via-white/10 to-transparent blur-xl" />
+
+              <div className="flex items-center justify-between relative z-10">
+                <span className={`font-medium ${
+                  isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"
+                }`}>
+                  {planner.name}
+                </span>
+
+                {!planner.available && (
+                  <span className={`text-xs ${
+                    isDark ? "text-[#778DA3]" : "text-[#6D8196]"
+                  }`}>
+                    Coming Soon
+                  </span>
+                )}
               </div>
-            </div>
-
-            {/* Skill Level */}
-            <div className="mb-8">
-              <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
-                Skill Level Planners
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {skillLevelPlanners.map((planner, index) => (
-                  <motion.a
-                    key={planner.name}
-                    href={planner.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    whileHover={{ scale: 1.02 }}
-                    className={`block p-4 rounded-lg border-l-4 transition-all duration-300 cursor-pointer ${
-                      isDark 
-                        ? "bg-[#243140] border-[#67E8F9] hover:bg-[#1C3A4A]" 
-                        : "bg-white/80 border-[#0ea5a4] hover:bg-[#e0f2fe]"
-                    }`}
-                  >
-                    <span className={`font-medium ${isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"}`}>
-                      {planner.name}
-                    </span>
-                    <span className={`ml-2 text-xs ${isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"}`}>
-                      →
-                    </span>
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-
-            {/* Professional Level */}
-            <div className="mb-8">
-              <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
-                Professional Level Planners
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {professionalLevelPlanners.map((planner, index) => (
-                  <motion.a
-                    key={planner.name}
-                    href={planner.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    whileHover={{ scale: 1.02 }}
-                    className={`block p-4 rounded-lg border-l-4 transition-all duration-300 cursor-pointer ${
-                      isDark 
-                        ? "bg-[#243140] border-[#FDE68A] hover:bg-[#3B2F1A]" 
-                        : "bg-white/80 border-[#D4AF37] hover:bg-[#fef3c7]"
-                    }`}
-                  >
-                    <span className={`font-medium ${isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"}`}>
-                      {planner.name}
-                    </span>
-                    <span className={`ml-2 text-xs ${isDark ? "text-[#FDE68A]" : "text-[#D4AF37]"}`}>
-                      →
-                    </span>
-                  </motion.a>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* About Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-            className={`text-center py-12 rounded-2xl ${
-              isDark 
-                ? "bg-[#243140]/50" 
-                : "bg-white/50"
-            }`}
-          >
-            <div className="max-w-3xl mx-auto">
-              <Star className={`h-12 w-12 mx-auto mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#6D8196]"}`} />
-              <p className={`text-lg ${isDark ? "text-[#C6D3E0]" : "text-[#4A5570]"}`}>
-                At BeingACCA, we help students at every stage. Whether starting out, studying, or preparing for exams, our goal is to provide the support, resources, and community for success.
-              </p>
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
-      </section>
+      </div>
+
+      {/* Skill Level */}
+      <div className="mb-8">
+        <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
+          Skill Level Planners
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {skillLevelPlanners.map((planner, index) => (
+            <motion.a
+              key={planner.name}
+              href={planner.link}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.03 }}
+
+              className={`group relative overflow-hidden p-5 rounded-xl cursor-pointer 
+              transition-all duration-500 border
+              
+              hover:-translate-y-2 hover:shadow-2xl
+              
+              ${
+                isDark
+                  ? "bg-white/5 border-white/10 hover:bg-white/10"
+                  : "bg-white/80 border-gray-200 hover:bg-white"
+              }`}
+            >
+              {/* Glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 
+              bg-gradient-to-r from-transparent via-white/10 to-transparent blur-xl" />
+
+              <div className="flex items-center justify-between relative z-10">
+                <span className={`font-medium transition group-hover:translate-x-1 ${
+                  isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"
+                }`}>
+                  {planner.name}
+                </span>
+
+                <span className={`text-lg transition group-hover:translate-x-2 ${
+                  isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"
+                }`}>
+                  →
+                </span>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+
+      {/* Professional Level */}
+      <div className="mb-8">
+        <h3 className={`font-heading text-xl font-semibold mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#5A6B8A]"}`}>
+          Professional Level Planners
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {professionalLevelPlanners.map((planner, index) => (
+            <motion.a
+              key={planner.name}
+              href={planner.link}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ scale: 1.03 }}
+
+              className={`group relative overflow-hidden p-5 rounded-xl cursor-pointer 
+              transition-all duration-500 border
+              
+              hover:-translate-y-2 hover:shadow-2xl
+              
+              ${
+                isDark
+                  ? "bg-white/5 border-white/10 hover:bg-white/10"
+                  : "bg-white/80 border-gray-200 hover:bg-white"
+              }`}
+            >
+              {/* Glow */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 
+              bg-gradient-to-r from-transparent via-white/10 to-transparent blur-xl" />
+
+              <div className="flex items-center justify-between relative z-10">
+                <span className={`font-medium transition group-hover:translate-x-1 ${
+                  isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"
+                }`}>
+                  {planner.name}
+                </span>
+
+                <span className={`text-lg transition group-hover:translate-x-2 ${
+                  isDark ? "text-[#FDE68A]" : "text-[#D4AF37]"
+                }`}>
+                  →
+                </span>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+
+    {/* About Section (unchanged) */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.2 }}
+      viewport={{ once: true }}
+      className={`text-center py-12 rounded-2xl ${
+        isDark 
+          ? "bg-[#243140]/50" 
+          : "bg-white/50"
+      }`}
+    >
+      <div className="max-w-3xl mx-auto">
+        <Star className={`h-12 w-12 mx-auto mb-4 ${isDark ? "text-[#D4AF37]" : "text-[#6D8196]"}`} />
+        <p className={`text-lg ${isDark ? "text-[#C6D3E0]" : "text-[#4A5570]"}`}>
+          At BeingACCA, we help students at every stage. Whether starting out, studying, or preparing for exams, our goal is to provide the support, resources, and community for success.
+        </p>
+      </div>
+    </motion.div>
+
+  </div>
+</section>
     </div>
   );
 }

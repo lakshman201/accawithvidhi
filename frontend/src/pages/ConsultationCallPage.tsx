@@ -172,10 +172,10 @@ export function ConsultationCallPage() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
+            <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#282c31]"}`}>
               Consultation Call
             </h1>
-            <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
+            <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-white/80" : "text-[#272b35]"}`}>
               What is BeingACCA consultation call ?
             </p>
           </motion.div>

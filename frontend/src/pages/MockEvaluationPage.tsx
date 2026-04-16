@@ -78,7 +78,7 @@ export function MockEvaluationPage() {
   ];
 
   return (
-    <div className="pb-8 w-full">
+    <div className=" w-full">
       {/* Hero Section - Primary Cream */}
       <section 
         ref={heroRef}
@@ -170,55 +170,79 @@ export function MockEvaluationPage() {
 
       {/* Mock Evaluation Content - Sage Green */}
       <section className={`w-full py-16 px-4 transition-all duration-700 ${
-        isDark 
-          ? "bg-[#232F3E]" 
-          : "bg-[#E8EED4]"
-      }`}>
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
-              Mock Evaluation
-            </h1>
-            <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
-              Get expert feedback on your answers
-            </p>
-          </motion.div>
+  isDark 
+    ? "bg-[#232F3E]" 
+    : "bg-[#E8EED4]"
+}`}>
+  <div className="mx-auto max-w-5xl">
+    
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+      className="text-center mb-12"
+    >
+      <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#282c31]"}`}>
+        Mock Evaluation
+      </h1>
+      <p className={`text-lg max-w-2xl mx-auto ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
+        Get expert feedback on your answers
+      </p>
+    </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {mockEvaluations.map((mock, index) => (
-              <motion.a
-                key={mock.name}
-                href={mock.link}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                className={`block p-5 rounded-lg border-l-4 transition-all duration-300 cursor-pointer ${
-                  isDark 
-                    ? "bg-white/5 border-[#67E8F9] hover:bg-[#1C3A4A]" 
-                    : "bg-white/80 border-[#0ea5a4] hover:bg-[#e0f2fe]"
-                }`}
-              >
-                <span className={`font-medium ${isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"}`}>
-                  {mock.name}
-                </span>
-                <span className={`ml-2 text-xs ${isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"}`}>
-                  →
-                </span>
-              </motion.a>
-            ))}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {mockEvaluations.map((mock, index) => (
+        <motion.a
+          key={mock.name}
+          href={mock.link}
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: index * 0.05 }}
+          viewport={{ once: true }}
+          whileHover={{ scale: 1.03 }}
+          
+          className={`group relative overflow-hidden p-6 rounded-xl cursor-pointer 
+          transition-all duration-500 border
+          
+          hover:-translate-y-2 hover:shadow-2xl
+          
+          ${
+            isDark
+              ? "bg-white/5 border-white/10 hover:bg-white/10"
+              : "bg-white/80 border-gray-200 hover:bg-white"
+          }`}
+        >
+
+          {/* Glow Effect */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 
+          bg-gradient-to-r from-transparent via-white/10 to-transparent blur-xl" />
+
+          {/* Content */}
+          <div className="flex items-center justify-between relative z-10">
+            
+            <span className={`font-medium transition-all duration-300 group-hover:translate-x-1 ${
+              isDark ? "text-[#E8F0F7]" : "text-[#4A5570]"
+            }`}>
+              {mock.name}
+            </span>
+
+            <span className={`text-lg transition-all duration-300 group-hover:translate-x-2 ${
+              isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"
+            }`}>
+              →
+            </span>
+
           </div>
-        </div>
-      </section>
+
+        </motion.a>
+      ))}
+    </div>
+
+  </div>
+</section>
     </div>
   );
 }

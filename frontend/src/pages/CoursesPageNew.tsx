@@ -82,7 +82,7 @@ export function CoursesPageNew() {
   ];
 
   return (
-    <div className="pb-8 w-full">
+    <div className=" w-full">
       {/* Hero Section - Primary Cream */}
       <section 
         ref={heroRef}
@@ -173,84 +173,136 @@ export function CoursesPageNew() {
       </section>
 
       {/* Courses Content - Sage Green */}
-      <section className={`w-full py-16 px-4 transition-all duration-700 ${
-        isDark 
-          ? "bg-[#232F3E]" 
-          : "bg-[#E8EED4]"
-      }`}>
-        <div className="mx-auto max-w-5xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
-              Our Courses
-            </h1>
-          </motion.div>
+     <section className={`w-full py-16 px-4 transition-all duration-700 ${
+  isDark 
+    ? "bg-[#232F3E]" 
+    : "bg-[#E8EED4]"
+}`}>
+  <div className="mx-auto max-w-5xl">
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {courses.map((course, index) => (
-              <motion.a
-                key={course.name}
-                href={course.link}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
-                viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                className={`block p-6 rounded-xl transition-all duration-300 cursor-pointer ${
-                  isDark 
-                    ? "bg-white/5 hover:bg-white/10" 
-                    : "bg-white/80 hover:bg-white"
-                }`}
-              >
-                <h3 className={`font-heading text-xl font-semibold mb-2 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
-                  {course.name}
-                </h3>
-                <p className={`text-sm mb-2 ${isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"}`}>
-                  {course.level}
-                </p>
-                <div className={`text-sm ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
-                  <p className="flex items-center gap-2">
-                    <Users className="h-4 w-4" />
-                    {course.instructor}
-                  </p>
-                  <p className="flex items-center gap-2 mt-1">
-                    <Award className="h-4 w-4" />
-                    {course.method}
-                  </p>
-                </div>
-                <div className={`mt-4 inline-block text-sm font-medium ${isDark ? "text-[#D4AF37]" : "text-[#6D8196]"}`}>
-                  More Detail →
-                </div>
-              </motion.a>
-            ))}
+    {/* Heading */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+      className="text-center mb-12"
+    >
+      <h1 className={`font-heading text-4xl md:text-5xl font-bold mb-4 ${isDark ? "text-white" : "text-[#282c31]"}`}>
+        Our Courses
+      </h1>
+    </motion.div>
+
+    {/* Cards */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {courses.map((course, index) => (
+        <motion.a
+          key={course.name}
+          href={course.link}
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: index * 0.05 }}
+          viewport={{ once: true }}
+          whileHover={{ scale: 1.03 }}
+
+          className={`group relative overflow-hidden p-6 rounded-xl cursor-pointer 
+          transition-all duration-500 border
+          
+          hover:-translate-y-2 hover:shadow-2xl
+          
+          ${
+            isDark
+              ? "bg-white/5 border-white/10 hover:bg-white/10"
+              : "bg-white/80 border-gray-200 hover:bg-white"
+          }`}
+        >
+
+          {/* Glow Effect */}
+          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 
+          bg-gradient-to-r from-transparent via-white/10 to-transparent blur-xl" />
+
+          {/* Content */}
+          <div className="relative z-10">
+
+            {/* Title */}
+            <h3 className={`font-heading text-xl font-semibold mb-2 ${
+              isDark ? "text-white" : "text-[#6D8196]"
+            }`}>
+              {course.name}
+            </h3>
+
+            {/* Level */}
+            <p className={`text-sm mb-3 ${
+              isDark ? "text-[#67E8F9]" : "text-[#0ea5a4]"
+            }`}>
+              {course.level}
+            </p>
+
+            {/* Details */}
+            <div className={`text-sm ${
+              isDark ? "text-white/80" : "text-[#4A5570]"
+            }`}>
+              <p className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                {course.instructor}
+              </p>
+              <p className="flex items-center gap-2 mt-1">
+                <Award className="h-4 w-4" />
+                {course.method}
+              </p>
+            </div>
+
+            {/* CTA */}
+            <div className="flex justify-between items-center mt-5">
+              <span className={`text-sm font-medium transition-all duration-300 group-hover:translate-x-1 ${
+                isDark ? "text-[#D4AF37]" : "text-[#6D8196]"
+              }`}>
+                More Detail
+              </span>
+
+              <span className={`text-lg transition-all duration-300 group-hover:translate-x-2 ${
+                isDark ? "text-[#D4AF37]" : "text-[#6D8196]"
+              }`}>
+                →
+              </span>
+            </div>
+
           </div>
+        </motion.a>
+      ))}
+    </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            viewport={{ once: true }}
-            className={`mt-12 p-6 rounded-xl text-center ${isDark ? "bg-white/5" : "bg-white/80"}`}
-          >
-            <p className={`text-lg ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
-              <strong>In case you are facing any payment issues, please contact us on:</strong>
-            </p>
-            <p className={`mt-2 text-lg ${isDark ? "text-white" : "text-[#6D8196]"}`}>
-              +91 9266746466, +91 9266867466
-            </p>
-            <p className={`mt-1 text-sm ${isDark ? "text-white/60" : "text-[#4A5570]"}`}>
-              Monday to Friday (9 AM to 5 PM)
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    {/* Contact Box */}
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.3 }}
+      viewport={{ once: true }}
+      className={`mt-12 p-6 rounded-xl text-center transition-all duration-300 ${
+        isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/80 hover:bg-white"
+      }`}
+    >
+      <p className={`text-lg ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
+        <strong>In case you are facing any payment issues, please contact us on:</strong>
+      </p>
+
+      <p className={`mt-2 text-lg font-semibold ${
+        isDark ? "text-white" : "text-[#6D8196]"
+      }`}>
+        +91 9266746466, +91 9266867466
+      </p>
+
+      <p className={`mt-1 text-sm ${
+        isDark ? "text-white/60" : "text-[#4A5570]"
+      }`}>
+        Monday to Friday (9 AM to 5 PM)
+      </p>
+    </motion.div>
+
+  </div>
+</section>
     </div>
   );
 }
