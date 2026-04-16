@@ -92,7 +92,7 @@ export function HomePage() {
   };
 
   return (
-    <div className="pb-8 overflow-hidden">
+    <div >
       {/* Top Bar */}
       <section
         className={`w-full border-b text-white relative overflow-hidden ${
@@ -162,7 +162,7 @@ export function HomePage() {
 
       {/* Navigation Bar */}
       <section
-        className={`w-full border-b relative overflow-hidden transition-all duration-500 ${
+        className={`sticky top-0 z-50 w-full border-b  overflow-hidden transition-all duration-500 ${
           isDark
             ? "border-transparent bg-[linear-gradient(180deg,#112538_0%,#132a3f_35%,#162f46_100%)] text-[#E6FFFA] shadow-[inset_0_1px_0_rgba(148,163,184,0.12)]"
             : "border-transparent bg-[linear-gradient(180deg,#dbeafe_0%,#e9f7ff_38%,#f7fcff_100%)] text-[#0f172a] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
@@ -242,7 +242,7 @@ export function HomePage() {
       </section>
 
       {/* Hero Section */}
-      <section className={`relative overflow-hidden px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFFF]"}`}>
+      <section className={`relative  px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFFF]"}`}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className={`absolute right-[15%] top-[20%] w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
           <div className={`absolute left-[10%] bottom-[20%] w-48 h-48 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
@@ -335,17 +335,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section Divider */}
-      <div className={`relative h-24 overflow-hidden ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFE3]"}`}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#222E3B] to-[#1c2f5e]" : "bg-gradient-to-b from-[#FFFFE3] to-[#6D8196]/10"}`} />
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 flex justify-center">
-          <svg className="w-full h-12" viewBox="0 0 1200 48" preserveAspectRatio="none">
-            <path d="M0,48 Q300,0 600,24 T1200,48 V48 H0Z" fill={isDark ? "#1c2f5e" : "#ffffff"} className="transition-colors duration-500" />
-          </svg>
-        </div>
-      </div>
+      
 
       {/* Main Content Sections Container */}
       <div className="space-y-0">
@@ -436,12 +426,7 @@ export function HomePage() {
   
       
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]" : "bg-white"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full opacity-50 ${isDark ? "bg-gradient-to-b from-[#1c2f5e] to-[#1c2f5e]/50" : "bg-gradient-to-b from-white to-[#6D8196]/5"}`} />
-          </div>
-        </div>
+        
 
         {/* Mission & Journey Section */}
        {/*} <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
@@ -551,12 +536,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/80" : "bg-white"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/80 to-[#1c2f5e]/50" : "bg-gradient-to-b from-[#6D8196]/5 to-[#FFFFFF]"}`} />
-          </div>
-        </div>
+        
 
         {/* Founders Section - Merged and Enhanced */}
         {/*<section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
@@ -712,12 +692,7 @@ export function HomePage() {
         </section>
         
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/30" : "bg-[#7C3AED]/8"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/30 to-[#1c2f5e]/40" : "bg-gradient-to-b from-[#7C3AED]/8 to-[#6D8196]/15"}`} />
-          </div>
-        </div>
+        
 
         {/* Why Choose Us Section */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
@@ -779,12 +754,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/40" : "bg-[#FFFFFF]/"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/40 to-[#1c2f5e]/60" : "bg-gradient-to-b from-[#D4AF37]/15 to-[#FFFFF]"}`} />
-          </div>
-        </div>
+        
 
         {/* Testimonials Section */}
         {/*<section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
@@ -915,12 +885,7 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/60" : "bg-[#FFFFF]"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/60 to-[#1c2f5e]/70" : "bg-gradient-to-b from-[#7C3AED]/20 to-[#FFFFF]"}`} />
-          </div>
-        </div>
+        
 
         {/* FAQ Section */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
