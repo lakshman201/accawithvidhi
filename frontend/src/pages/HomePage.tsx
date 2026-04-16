@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useTheme } from "@/hooks/useTheme";
+import { FaLinkedin, FaYoutube, FaInstagram } from "react-icons/fa";
 
 export function HomePage() {
   const { theme, setTheme } = useTheme();
@@ -121,9 +122,9 @@ export function HomePage() {
           </div>
           <div className="flex items-center gap-2.5">
             {[
-              { href: "https://www.linkedin.com/", icon: BookOpen, label: "LinkedIn" },
-              { href: "https://www.youtube.com/", icon: Star, label: "Youtube" },
-              { href: "https://www.instagram.com/", icon: Sparkles, label: "Instagram" },
+              { href: "https://www.linkedin.com/", icon: FaLinkedin, label: "LinkedIn" },
+              { href: "https://www.youtube.com/", icon: FaYoutube, label: "Youtube" },
+              { href: "https://www.instagram.com/", icon: FaInstagram, label: "Instagram" },
             ].map((social) => (
               <a
                 key={social.label}
@@ -241,7 +242,7 @@ export function HomePage() {
       </section>
 
       {/* Hero Section */}
-      <section className={`relative overflow-hidden px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFE3]"}`}>
+      <section className={`relative overflow-hidden px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFFF]"}`}>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className={`absolute right-[15%] top-[20%] w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
           <div className={`absolute left-[10%] bottom-[20%] w-48 h-48 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
@@ -324,7 +325,7 @@ export function HomePage() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full transition-all duration-500 hover:scale-110 hover:rotate-6 ${isDark ? "bg-[#1C2430]" : "bg-[#FFFFE3]"}`}>
-                <item.icon className="h-9 w-9 text-[#2a2a2a]" />
+                <item.icon className="h-9 w-9 text-[#f1eeee]" />
               </div>
               <h2 className={`mt-8 font-heading text-[22px] font-medium leading-tight ${isDark ? "text-[#EFF4F9]" : "text-[#111]"}`}>{item.title}</h2>
               <div className={`mx-auto mt-5 h-[3px] w-12 ${isDark ? "bg-[#778DA3]" : "bg-[#e1e1e1]"}`} />
@@ -351,8 +352,8 @@ export function HomePage() {
         {/* About Us Section */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e] via-[#2a4b88] to-[#6D8196]" 
-            : "bg-gradient-to-br from-[#6D8196]/10 via-[#7C3AED]/10 to-[#D4AF37]/10"
+          ? "bg-gradient-to-br from-[#1c2f5e] via-[#2a4b88] to-[#6D8196]"
+          : "bg-gradient-to-br from-[#FFFFE3] via-[#FFFFE3] to-[#6D8196]/30"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className={`absolute top-0 right-0 w-96 h-96 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#7C3AED]/10"} blur-3xl`} />
@@ -478,8 +479,8 @@ export function HomePage() {
           </div>
         </section>*/}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${isDark
-            ? "bg-[#1c2f5e]/80"
-            : "bg-gradient-to-br from-[#6D8196]/5 via-[#7C3AED]/5 to-[#D4AF37]/5"
+          ? "bg-[#1c2f5e]/80"
+          : "bg-gradient-to-br from-[#FFFFE3] via-[#FFFFE3] to-[#6D8196]/30"
           }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className={`absolute top-1/2 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/5"} blur-3xl`} />
@@ -551,9 +552,9 @@ export function HomePage() {
         </section>
 
         {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/80" : "bg-[#6D8196]/5"}`}>
+        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/80" : "bg-white"}`}>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/80 to-[#1c2f5e]/50" : "bg-gradient-to-b from-[#6D8196]/5 to-[#7C3AED]/5"}`} />
+            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/80 to-[#1c2f5e]/50" : "bg-gradient-to-b from-[#6D8196]/5 to-[#FFFFFF]"}`} />
           </div>
         </div>
 
@@ -721,8 +722,8 @@ export function HomePage() {
         {/* Why Choose Us Section */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e]/40 via-[#2a4b88]/40 to-[#6D8196]/40" 
-            : "bg-gradient-to-br from-[#6D8196]/15 via-[#7C3AED]/15 to-[#D4AF37]/15"
+          ? "bg-gradient-to-br from-[#1c2f5e]/40 via-[#2a4b88]/40 to-[#6D8196]/40"
+          : "bg-gradient-to-br from-[#FFFFE3] via-[#FFFFE3] to-[#6D8196]/30"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className={`absolute top-1/4 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl`} />
@@ -779,9 +780,9 @@ export function HomePage() {
         </section>
 
         {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/40" : "bg-[#D4AF37]/15"}`}>
+        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/40" : "bg-[#FFFFFF]/"}`}>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/40 to-[#1c2f5e]/60" : "bg-gradient-to-b from-[#D4AF37]/15 to-[#7C3AED]/20"}`} />
+            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/40 to-[#1c2f5e]/60" : "bg-gradient-to-b from-[#D4AF37]/15 to-[#FFFFF]"}`} />
           </div>
         </div>
 
@@ -832,8 +833,8 @@ export function HomePage() {
           </div>
         </section> */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${isDark
-            ? "bg-gradient-to-br from-[#1c2f5e]/60 via-[#2a4b88]/60 to-[#6D8196]/60"
-            : "bg-gradient-to-br from-[#6D8196]/20 via-[#7C3AED]/20 to-[#D4AF37]/20"
+          ? "bg-gradient-to-br from-[#1c2f5e]/60 via-[#2a4b88]/60 to-[#6D8196]/60"
+          : "bg-gradient-to-br from-[#FFFFE3] via-[#FFFFE3] to-[#6D8196]/30"
           }`}>
 
           {/* Background Blur */}
@@ -915,9 +916,9 @@ export function HomePage() {
         </section>
 
         {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/60" : "bg-[#7C3AED]/20"}`}>
+        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/60" : "bg-[#FFFFF]"}`}>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/60 to-[#1c2f5e]/70" : "bg-gradient-to-b from-[#7C3AED]/20 to-[#6D8196]/25"}`} />
+            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/60 to-[#1c2f5e]/70" : "bg-gradient-to-b from-[#7C3AED]/20 to-[#FFFFF]"}`} />
           </div>
         </div>
 
@@ -925,7 +926,7 @@ export function HomePage() {
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
             ? "bg-gradient-to-br from-[#1c2f5e]/70 via-[#2a4b88]/70 to-[#6D8196]/70" 
-            : "bg-gradient-to-br from-[#6D8196]/25 via-[#7C3AED]/25 to-[#D4AF37]/25"
+            : "bg-gradient-to-br from-[#FFFFE3] via-[#FFFFE3] to-[#6D8196]/30"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <div className={`absolute top-1/2 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl`} />
@@ -949,7 +950,7 @@ export function HomePage() {
                   { q: "Is it beneficial to take exemptions?", a: "Exemptions can be beneficial if you have relevant qualifications, as they allow you to focus on advanced papers. However, consider your career goals and ensure you have strong foundational knowledge before opting for exemptions." },
                 ].map((item, index) => (
                   <AccordionItem key={index} value={String(index)} className="border-white/10">
-                    <AccordionTrigger className={`text-left transition-all duration-300 hover:translate-x-2 ${isDark ? "text-white" : "text-foreground"}`}>
+                    <AccordionTrigger className={`text-left transition-all duration-300 hover:translate-x-2  ${isDark ? "text-white" : "text-foreground"}`}>
                       {item.q}
                     </AccordionTrigger>
                     <AccordionContent className={`text-sm ${isDark ? "text-white/80" : "text-muted-foreground"}`}>
