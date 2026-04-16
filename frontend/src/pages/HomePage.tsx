@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   Award,
   BookOpen,
@@ -15,6 +16,7 @@ import {
   Mail,
   Moon,
   Phone,
+  Share2,
   Sparkles,
   Star,
   Sun,
@@ -30,6 +32,27 @@ export function HomePage() {
   const { theme, setTheme } = useTheme();
   const isDark = theme === "dark";
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
+  const [isHeroVisible, setIsHeroVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsHeroVisible(true);
+        } else {
+          setIsHeroVisible(false);
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (heroRef.current) {
+      observer.observe(heroRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const highlightCards = [
     {
@@ -50,7 +73,7 @@ export function HomePage() {
   ];
 
   const leftNavItems = [
-    { label: "PLANNERS", to: "/study", icon: CalendarCheck2 },
+    { label: "PLANNERS", to: "/planners", icon: CalendarCheck2 },
     { label: "TEST SERIES", to: "/courses", icon: GraduationCap },
     { label: "MOCK EVALUATION", to: "/courses", icon: Star },
   ];
@@ -91,179 +114,53 @@ export function HomePage() {
   };
 
   return (
-    <div className="pb-8 overflow-hidden">
-      {/* Top Bar */}
-      <section
-        className={`w-full border-b text-white relative overflow-hidden ${
-          isDark
-            ? "border-transparent bg-[linear-gradient(90deg,#07131a_0%,#0a1d28_45%,#10293a_100%)]"
-            : "border-transparent bg-[linear-gradient(90deg,#101a2f_0%,#1c2f5e_45%,#2a4b88_100%)]"
-        }`}
-      >
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-4 -right-20 w-40 h-40 bg-[#FDE68A]/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute -bottom-4 -left-20 w-32 h-32 bg-[#7C3AED]/10 rounded-full blur-3xl animate-pulse" />
-        </div>
-        <div className="mx-auto flex min-h-[46px] max-w-7xl items-center justify-between px-4 py-1.5 text-[11px] md:text-sm relative z-10">
-          <div className="flex items-center gap-4 md:gap-5">
-            <a href="tel:+919266746466" className="inline-flex items-center gap-1.5 text-slate-100 transition-all duration-300 hover:text-[#FDE68A] hover:scale-105">
-              <Phone className="h-3.5 w-3.5" />
-              +91 9266746466
-            </a>
-            <span className="hidden text-slate-300/60 md:inline">|</span>
-            <a
-              href="mailto:beingacca@gmail.com"
-              className="hidden items-center gap-1.5 text-slate-100/95 transition-all duration-300 hover:text-[#FDE68A] hover:scale-105 sm:inline-flex"
-            >
-              <Mail className="h-3.5 w-3.5" />
-              beingacca@gmail.com
-            </a>
-          </div>
-          <div className="flex items-center gap-2.5">
-            {[
-              { href: "https://www.linkedin.com/", icon: BookOpen, label: "LinkedIn" },
-              { href: "https://www.youtube.com/", icon: Star, label: "Youtube" },
-              { href: "https://www.instagram.com/", icon: Sparkles, label: "Instagram" },
-            ].map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/12 text-slate-100 transition-all duration-300 hover:scale-110 hover:bg-[#FDE68A]/25 hover:text-[#FDE68A] hover:shadow-[0_0_15px_rgba(253,230,138,0.3)]"
-              >
-                <social.icon className="h-3.5 w-3.5" />
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => setTheme(isDark ? "light" : "dark")}
-              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition-all duration-300 hover:scale-110 hover:border-[#FDE68A]/80 hover:bg-[#FDE68A]/20 hover:text-[#FDE68A] hover:shadow-[0_0_15px_rgba(253,230,138,0.3)]"
-            >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <Button
-              size="sm"
-              className={`h-8 rounded-full border px-4 text-xs font-semibold text-white shadow-none transition-all duration-300 hover:scale-105 ${
-                isDark
-                  ? "border-[#67E8F9]/35 bg-[#0ea5a0] hover:bg-[#14b8a6] hover:shadow-[0_0_20px_rgba(14,165,233,0.4)]"
-                  : "border-[#FDBA74]/50 bg-[#f97316] hover:bg-[#ea580c] hover:shadow-[0_0_20px_rgba(249,115,22,0.4)]"
-              }`}
-              asChild
-            >
-              <Link to="/login">Login</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Navigation Bar */}
-      <section
-        className={`w-full border-b relative overflow-hidden transition-all duration-500 ${
-          isDark
-            ? "border-transparent bg-[linear-gradient(180deg,#112538_0%,#132a3f_35%,#162f46_100%)] text-[#E6FFFA] shadow-[inset_0_1px_0_rgba(148,163,184,0.12)]"
-            : "border-transparent bg-[linear-gradient(180deg,#dbeafe_0%,#e9f7ff_38%,#f7fcff_100%)] text-[#0f172a] shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]"
-        }`}
-      >
+    <div className="pb-8 w-full">
+      {/* Hero Section - Primary Cream */}
+      <section 
+        ref={heroRef}
+        className={`relative overflow-hidden px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#1a2634]" : "bg-[#FFFFE3]"}`}>
+        <button
+          type="button"
+          onClick={goToPreviousHeroSlide}
+          aria-label="Previous hero slide"
+          className="absolute left-0 top-1/2 z-20 h-16 w-16 -translate-y-1/2 flex items-center justify-center bg-transparent text-white/70 transition-all duration-300 hover:bg-black/80 hover:text-white"
+        >
+          <ChevronLeft className="h-8 w-8" />
+        </button>
+        <button
+          type="button"
+          onClick={goToNextHeroSlide}
+          aria-label="Next hero slide"
+          className="absolute right-0 top-1/2 z-20 h-16 w-16 -translate-y-1/2 flex items-center justify-center bg-transparent text-white/70 transition-all duration-300 hover:bg-black/80 hover:text-white"
+        >
+          <ChevronRight className="h-8 w-8" />
+        </button>
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-1/4 w-64 h-64 bg-gradient-to-br from-[#7C3AED]/5 to-transparent rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/4 w-48 h-48 bg-gradient-to-tr from-[#D4AF37]/5 to-transparent rounded-full blur-3xl" />
-        </div>
-        <div className="mx-auto flex h-[108px] max-w-7xl items-center justify-between px-4 relative z-10">
-          <nav className="flex items-center gap-2 text-[11px] font-medium tracking-wide sm:gap-4 sm:text-[12px] md:gap-8 md:text-[15px]">
-            {!isDark &&
-              leftNavItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="relative inline-flex items-center py-1 text-[#0f172a] transition-all duration-300 hover:text-[#7C3AED] hover:scale-105 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#D4AF37] after:transition-all after:duration-300 hover:after:w-full focus-visible:outline-none focus-visible:after:w-full"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            {isDark &&
-              leftNavItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  aria-label={item.label}
-                  title={item.label}
-                  className="group relative inline-flex h-10 items-center overflow-hidden rounded-full border border-[#8FA4B9]/40 bg-[#243140] px-3 text-[#E8F0F7] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:max-w-[220px] hover:border-[#D4AF37]/60 hover:bg-[#3B2F1A]/70 hover:text-[#FDE68A] hover:shadow-[0_0_20px_rgba(212,175,55,0.28)] focus-visible:max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] after:absolute after:bottom-[5px] after:left-3 after:h-[2px] after:w-0 after:bg-[#D4AF37] after:transition-all after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:w-[calc(100%-24px)] focus-visible:after:w-[calc(100%-24px)]"
-                >
-                  <item.icon className="h-4 w-4 shrink-0" />
-                  <span className="ml-0 max-w-0 overflow-hidden whitespace-nowrap text-sm opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[170px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[170px] group-focus-visible:opacity-100">
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
-          </nav>
-          <div
-            className={`relative flex h-[82px] w-[82px] items-center justify-center rounded-full border-2 text-[9px] font-bold text-white transition-all duration-500 hover:scale-110 ${
-              isDark
-                ? "border-[#67e8f9] bg-[#0891b2] shadow-[0_0_0_1px_#164e63] hover:shadow-[0_0_30px_rgba(103,232,249,0.4)]"
-                : "border-white bg-[#0ea5a4] shadow-[0_0_0_1px_#7dd3fc] hover:shadow-[0_0_30px_rgba(14,165,164,0.4)]"
-            }`}
-          >
-            <span className="absolute inset-x-2 top-1/2 -translate-y-1/2 border-t border-b border-white/70 py-0.5 text-center">
-              BEING ACCA
-            </span>
-          </div>
-          <nav className="flex items-center gap-2 text-[11px] font-medium tracking-wide sm:gap-4 sm:text-[12px] md:gap-8 md:text-[15px]">
-            {!isDark &&
-              rightNavItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  className="relative inline-flex items-center py-1 text-[#0f172a] transition-all duration-300 hover:text-[#7C3AED] hover:scale-105 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-[#D4AF37] after:transition-all after:duration-300 hover:after:w-full focus-visible:outline-none focus-visible:after:w-full"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            {isDark &&
-              rightNavItems.map((item) => (
-                <Link
-                  key={item.label}
-                  to={item.to}
-                  aria-label={item.label}
-                  title={item.label}
-                  className="group relative inline-flex h-10 items-center overflow-hidden rounded-full border border-[#8FA4B9]/40 bg-[#243140] px-3 text-[#E8F0F7] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:max-w-[220px] hover:border-[#D4AF37]/60 hover:bg-[#3B2F1A]/70 hover:text-[#FDE68A] hover:shadow-[0_0_20px_rgba(212,175,55,0.28)] focus-visible:max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] after:absolute after:bottom-[5px] after:left-3 after:h-[2px] after:w-0 after:bg-[#D4AF37] after:transition-all after:duration-500 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:w-[calc(100%-24px)] focus-visible:after:w-[calc(100%-24px)]"
-                >
-                  <item.icon className="h-4 w-4 shrink-0" />
-                  <span className="ml-0 max-w-0 overflow-hidden whitespace-nowrap text-sm opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:ml-2 group-hover:max-w-[170px] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:max-w-[170px] group-focus-visible:opacity-100">
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
-          </nav>
-        </div>
-      </section>
-
-      {/* Hero Section */}
-      <section className={`relative overflow-hidden px-4 pb-[72px] pt-7 md:pt-8 transition-all duration-700 ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFE3]"}`}>
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className={`absolute right-[15%] top-[20%] w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
-          <div className={`absolute left-[10%] bottom-[20%] w-48 h-48 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
+          <div className={`absolute right-[15%] top-[20%] w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#6D8196]/15"} blur-3xl animate-pulse`} />
+          <div className={`absolute left-[10%] bottom-[20%] w-48 h-48 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#5A6B8A]/15"} blur-3xl animate-pulse`} />
         </div>
         
         <div className="mx-auto grid min-h-[350px] max-w-7xl items-center gap-6 lg:min-h-[390px] lg:grid-cols-[1fr_1fr] relative z-10">
-          <button
-            type="button"
-            onClick={goToPreviousHeroSlide}
-            aria-label="Previous hero slide"
-            className="absolute left-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded bg-black/15 text-white transition-all duration-300 hover:scale-110 hover:bg-black/30 md:inline-flex"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <div className="text-center">
-            <h1 className={`font-heading text-4xl font-extrabold leading-[1.15] transition-all duration-500 md:text-6xl animate-fade-in-up ${isDark ? "text-[#B8CCDE]" : "text-[#6D8196]"}`}>
+          <div className="text-center px-8" key={activeHeroSlide}>
+            <motion.h1 
+              initial={{ opacity: 0, x: -60, scale: 0.95 }}
+              animate={isHeroVisible ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: -60, scale: 0.95 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className={`font-heading text-4xl font-extrabold leading-[1.15] transition-all duration-500 md:text-6xl ${isDark ? "text-[#B8CCDE]" : "text-[#6D8196]"}`}>
               {heroSlides[activeHeroSlide].title}
-            </h1>
-            <p className={`mx-auto mt-4 max-w-xl font-heading text-3xl font-bold leading-tight transition-all duration-500 md:text-4xl animate-fade-in-up ${isDark ? "text-[#F2F6FA]" : "text-[#111]"}`}>
+            </motion.h1>
+            <motion.p 
+              initial={{ opacity: 0, x: 60, scale: 0.95 }}
+              animate={isHeroVisible ? { opacity: 1, x: 0, scale: 1 } : { opacity: 0, x: 60, scale: 0.95 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+              className={`mx-auto mt-4 max-w-xl font-heading text-3xl font-bold leading-tight transition-all duration-500 md:text-4xl ${isDark ? "text-[#F2F6FA]" : "text-[#4A5570]"}`}>
               {heroSlides[activeHeroSlide].subtitle}
-            </p>
-            <div className="mt-6 animate-fade-in-up">
+            </motion.p>
+            <motion.div 
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={isHeroVisible ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.97 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+              className="mt-6">
               <Button
                 className={`h-11 rounded-full px-7 text-base font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-lg ${
                   isDark ? "bg-[#7E97AF] hover:bg-[#6F889F]" : "bg-[#6D8196] hover:bg-[#5f7387]"
@@ -272,8 +169,12 @@ export function HomePage() {
               >
                 <Link to="/courses">{heroSlides[activeHeroSlide].cta}</Link>
               </Button>
-            </div>
-            <div className="mt-5 flex items-center justify-center gap-2 animate-fade-in-up">
+            </motion.div>
+            <motion.div 
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={isHeroVisible ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.97 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
+              className="mt-5 flex items-center justify-center gap-2">
               {heroSlides.map((slide, index) => (
                 <button
                   key={slide.title}
@@ -289,9 +190,13 @@ export function HomePage() {
                   }`}
                 />
               ))}
-            </div>
+            </motion.div>
           </div>
-          <div className="relative mx-auto h-[270px] w-full max-w-[430px]">
+          <motion.div 
+            initial={{ opacity: 0, x: 80, rotate: 5 }}
+            animate={isHeroVisible ? { opacity: 1, x: 0, rotate: 0 } : { opacity: 0, x: 80, rotate: 5 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            className="relative mx-auto h-[270px] w-full max-w-[430px]">
             {activeHeroSlide === 0 && (
               <>
                 <div className={`absolute right-[128px] top-11 h-[200px] w-[106px] rounded-[58px] transition-all duration-700 ${isDark ? "bg-[#5F7488]" : "bg-[#8c9daf]"} animate-slide-in-right`} />
@@ -300,15 +205,7 @@ export function HomePage() {
                 <div className="absolute bottom-1 left-8 right-4 h-10 rounded-full bg-black/20 blur-xl" />
               </>
             )}
-          </div>
-          <button
-            type="button"
-            onClick={goToNextHeroSlide}
-            aria-label="Next hero slide"
-            className="absolute right-2 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded bg-black/15 text-white transition-all duration-300 hover:scale-110 hover:bg-black/30 md:inline-flex"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+          </motion.div>
         </div>
       </section>
 
@@ -323,261 +220,209 @@ export function HomePage() {
               }`}
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full transition-all duration-500 hover:scale-110 hover:rotate-6 ${isDark ? "bg-[#1C2430]" : "bg-[#FFFFE3]"}`}>
-                <item.icon className="h-9 w-9 text-[#2a2a2a]" />
+              <div className={`mx-auto inline-flex h-20 w-20 items-center justify-center rounded-full transition-all duration-500 hover:scale-110 hover:rotate-6 ${isDark ? "bg-[#1C2430]" : "bg-[#FFE8B8]/30"}`}>
+                <item.icon className="h-9 w-9 text-[#6D8196]" />
               </div>
-              <h2 className={`mt-8 font-heading text-[34px] font-medium leading-tight ${isDark ? "text-[#EFF4F9]" : "text-[#111]"}`}>{item.title}</h2>
-              <div className={`mx-auto mt-5 h-[3px] w-12 ${isDark ? "bg-[#778DA3]" : "bg-[#e1e1e1]"}`} />
-              <p className={`mt-5 text-lg ${isDark ? "text-[#C6D3E0]" : "text-[#5b5b5b]"}`}>{item.description}</p>
+              <h2 className={`mt-8 font-heading text-[34px] font-medium leading-tight ${isDark ? "text-[#EFF4F9]" : "text-[#6D8196]"}`}>{item.title}</h2>
+              <div className={`mx-auto mt-5 h-[3px] w-12 ${isDark ? "bg-[#778DA3]" : "bg-[#5A6B8A]"}`} />
+              <p className={`mt-5 text-lg ${isDark ? "text-[#C6D3E0]" : "text-[#4A5570]"}`}>{item.description}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Section Divider */}
-      <div className={`relative h-24 overflow-hidden ${isDark ? "bg-[#222E3B]" : "bg-[#FFFFE3]"}`}>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#222E3B] to-[#1c2f5e]" : "bg-gradient-to-b from-[#FFFFE3] to-[#6D8196]/10"}`} />
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 flex justify-center">
-          <svg className="w-full h-12" viewBox="0 0 1200 48" preserveAspectRatio="none">
-            <path d="M0,48 Q300,0 600,24 T1200,48 V48 H0Z" fill={isDark ? "#1c2f5e" : "#ffffff"} className="transition-colors duration-500" />
-          </svg>
-        </div>
-      </div>
-
       {/* Main Content Sections Container */}
       <div className="space-y-0">
-        {/* About Us Section */}
+        {/* About Us Section - Sage Cream */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e] via-[#2a4b88] to-[#6D8196]" 
-            : "bg-gradient-to-br from-[#6D8196]/10 via-[#7C3AED]/10 to-[#D4AF37]/10"
+            ? "bg-[#232F3E]" 
+            : "bg-[#E8EED4]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-0 right-0 w-96 h-96 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#7C3AED]/10"} blur-3xl`} />
-            <div className={`absolute bottom-0 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#D4AF37]/10"} blur-3xl`} />
+            <div className={`absolute top-0 right-0 w-96 h-96 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#6D8196]/15"} blur-3xl`} />
+            <div className={`absolute bottom-0 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#5A6B8A]/15"} blur-3xl`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-8">
                 <div className="animate-fade-in-up">
-                  <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+                  <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                     About Us
                   </h2>
-                  <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full" />
+                  <div className="h-1 w-20 bg-gradient-to-r from-[#6D8196] to-[#5A6B8A] rounded-full" />
                 </div>
-                <p className={`text-lg leading-relaxed animate-fade-in-up ${isDark ? "text-white/90" : "text-muted-foreground"}`}>
+                <p className={`text-lg leading-relaxed animate-fade-in-up ${isDark ? "text-white/90" : "text-[#4A5570]"}`}>
                   AccawithVidhi is a premier online learning platform dedicated to helping students achieve success in their ACCA examinations. Founded in 2021, we have grown to become a trusted resource for over 15,000 students worldwide, offering comprehensive study materials, expert guidance, and proven strategies for exam success.
                 </p>
                 <div className="space-y-6">
                   {[
-                    { icon: Award, color: "gold", title: "Expert Faculty", desc: "Learn from ACCA-qualified instructors with years of teaching experience" },
-                    { icon: Library, color: "purple", title: "Comprehensive Resources", desc: "Access to study materials, practice questions, and revision guides" },
-                    { icon: Heart, color: "yellow", title: "Student Community", desc: "Join a supportive network of fellow ACCA students on the same journey" },
-                  ].map((item) => (
-                    <div key={item.title} className="flex items-start gap-4 group animate-fade-in-up">
-                      <div className={`flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:scale-110 ${
+                    { icon: Award, color: "purple", title: "Expert Faculty", desc: "Learn from ACCA-qualified instructors with years of teaching experience", direction: "left" },
+                    { icon: Library, color: "gold", title: "Comprehensive Resources", desc: "Access to study materials, practice questions, and revision guides", direction: "right" },
+                    { icon: Heart, color: "cream", title: "Student Community", desc: "Join a supportive network of fellow ACCA students on the same journey", direction: "left" },
+                  ].map((item, index) => (
+                    <div 
+                      key={item.title} 
+                      className={`flex items-start gap-4 group animate-fade-in-up ${
+                        item.direction === "left" ? "animate-slide-in-left" : "animate-slide-in-right"
+                      }`}
+                      style={{ animationDelay: `${index * 0.2}s` }}
+                    >
+                      <div className={`flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 ${
                         isDark 
                           ? item.color === "gold" ? "bg-[#D4AF37]/20 group-hover:bg-[#D4AF37]/30" 
                           : item.color === "purple" ? "bg-[#7C3AED]/20 group-hover:bg-[#7C3AED]/30" 
                           : "bg-[#FDE68A]/20 group-hover:bg-[#FDE68A]/30"
-                          : item.color === "gold" ? "bg-[#D4AF37]/10 group-hover:bg-[#D4AF37]/20" 
-                          : item.color === "purple" ? "bg-[#7C3AED]/10 group-hover:bg-[#7C3AED]/20" 
-                          : "bg-[#FDE68A]/10 group-hover:bg-[#FDE68A]/20"
+                          : item.color === "gold" ? "bg-[#6D8196]/15 group-hover:bg-[#6D8196]/25" 
+                          : item.color === "purple" ? "bg-[#5A6B8A]/15 group-hover:bg-[#5A6B8A]/25" 
+                          : "bg-[#FFE8B8]/30 group-hover:bg-[#FFE8B8]/50"
                       }`}>
                         <item.icon className={`h-6 w-6 ${
-                          item.color === "gold" ? "text-[#D4AF37]" 
-                          : item.color === "purple" ? "text-[#7C3AED]" 
-                          : "text-[#FDE68A]"
+                          item.color === "gold" ? "text-[#6D8196]" 
+                          : item.color === "purple" ? "text-[#5A6B8A]" 
+                          : "text-[#4A5570]"
                         }`} />
                       </div>
-                      <div>
-                        <h3 className={`font-heading text-lg font-semibold mb-1 transition-all duration-300 group-hover:translate-x-2 ${isDark ? "text-white" : "text-foreground"}`}>{item.title}</h3>
-                        <p className={`text-sm ${isDark ? "text-white/80" : "text-muted-foreground"}`}>{item.desc}</p>
+                      <div className={`transition-all duration-500 group-hover:translate-x-2 ${item.direction === "left" ? "opacity-0 translate-x-[-20px]" : "opacity-0 translate-x-[20px]"}`} style={{ animation: `fadeInSlide${item.direction === "left" ? "Left" : "Right"} 0.6s ease-out ${index * 0.2 + 0.3}s forwards` }}>
+                        <h3 className={`font-heading text-lg font-semibold mb-1 transition-all duration-300 group-hover:translate-x-2 ${isDark ? "text-white" : "text-[#6D8196]"}`}>{item.title}</h3>
+                        <p className={`text-sm ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>{item.desc}</p>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div className="relative animate-fade-in-up">
-                <div className={`aspect-square max-w-md mx-auto rounded-2xl overflow-hidden relative ${isDark ? "bg-white/10" : "bg-white/50"} backdrop-blur-sm border border-white/20`}>
+                <div className={`aspect-square max-w-md mx-auto rounded-2xl overflow-hidden relative ${isDark ? "bg-white/10" : "bg-white/60"} backdrop-blur-sm border border-white/20`}>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center p-8">
-                      <div className="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-br from-[#D4AF37]/30 to-[#FDE68A]/30 rounded-full mb-4 animate-pulse">
-                        <Building2 className={`h-8 w-8 ${isDark ? "text-white" : "text-foreground"}`} />
+                      <div className="inline-flex items-center justify-center h-16 w-16 bg-gradient-to-br from-[#6D8196]/30 to-[#5A6B8A]/30 rounded-full mb-4 animate-pulse">
+                        <Building2 className={`h-8 w-8 ${isDark ? "text-white" : "text-[#6D8196]"}`} />
                       </div>
-                      <p className={`text-sm ${isDark ? "text-white/80" : "text-muted-foreground"}`}>Image placeholder</p>
-                      <p className={`text-xs mt-1 ${isDark ? "text-white/70" : "text-muted-foreground"}`}>Add your about us image here</p>
+                      <p className={`text-sm ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>Image placeholder</p>
+                      <p className={`text-xs mt-1 ${isDark ? "text-white/70" : "text-[#4A5570]/70"}`}>Add your about us image here</p>
                     </div>
                   </div>
-                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#D4AF37]/10 via-transparent to-[#7C3AED]/10" />
+                  <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#6D8196]/10 via-transparent to-[#5A6B8A]/10" />
                 </div>
-                <div className={`absolute -bottom-8 -right-8 w-40 h-40 rounded-full blur-3xl animate-pulse ${isDark ? "bg-[#D4AF37]/20" : "bg-[#D4AF37]/10"}`} />
-                <div className={`absolute -top-8 -left-8 w-40 h-40 rounded-full blur-3xl animate-pulse ${isDark ? "bg-[#7C3AED]/20" : "bg-[#7C3AED]/10"}`} />
-              </div>
-            </div>
-          </div>
-        </section>
+                <div className={`absolute -bottom-8 -right-8 w-40 h-40 rounded-full blur-3xl animate-pulse ${isDark ? "bg-[#6D8196]/20" : "bg-[#6D8196]/15"}`} />
+                 <div className={`absolute -top-8 -left-8 w-40 h-40 rounded-full blur-3xl animate-pulse ${isDark ? "bg-[#5A6B8A]/20" : "bg-[#5A6B8A]/15"}`} />
+               </div>
+             </div>
+           </div>
+         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]" : "bg-white"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full opacity-50 ${isDark ? "bg-gradient-to-b from-[#1c2f5e] to-[#1c2f5e]/50" : "bg-gradient-to-b from-white to-[#6D8196]/5"}`} />
-          </div>
-        </div>
-
-        {/* Mission & Journey Section */}
+        {/* Mission & Journey Section - Primary Cream with Teal Tint */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-[#1c2f5e]/80" 
-            : "bg-gradient-to-br from-[#6D8196]/5 via-[#7C3AED]/5 to-[#D4AF37]/5"
+            ? "bg-[#1E2836]" 
+            : "bg-[#D6DFE0]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-1/2 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#7C3AED]/5"} blur-3xl`} />
-            <div className={`absolute bottom-1/2 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#D4AF37]/5"} blur-3xl`} />
+            <div className={`absolute top-1/2 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#2a4b88]/20" : "bg-[#6D8196]/10"} blur-3xl`} />
+            <div className={`absolute bottom-1/2 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#6D8196]/20" : "bg-[#5A6B8A]/10"} blur-3xl`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="grid md:grid-cols-2 gap-12">
               {[
-                { icon: Target, title: "Our Mission", text: "At AccawithVidhi, we help students at every stage. Whether starting out, studying, or preparing for exams, our goal is to provide the support, resources, and community for success.", color: "gold" },
-                { icon: TrendingUp, title: "Our Journey", text: "Established in 2022, AccawithVidhi began to help students build successful careers. Founded by longtime friends Punya and Tushita, we've grown into a vibrant community offering guidance and resources across multiple platforms.", color: "purple" },
+                { icon: Target, title: "Our Mission", text: "At AccawithVidhi, we help students at every stage. Whether starting out, studying, or preparing for exams, our goal is to provide the support, resources, and community for success.", color: "purple" },
+                { icon: TrendingUp, title: "Our Journey", text: "Established in 2022, AccawithVidhi began to help students build successful careers. Founded by longtime friends Punya and Tushita, we've grown into a vibrant community offering guidance and resources across multiple platforms.", color: "gold" },
               ].map((item, index) => (
-                <div key={item.title} className={`space-y-6 p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5" : "bg-white/50"}`} style={{ animationDelay: `${index * 0.15}s` }}>
+                <div key={item.title} className={`space-y-6 p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5" : "bg-white/70"}`} style={{ animationDelay: `${index * 0.15}s` }}>
                   <div className="flex items-center gap-4">
                     <div className={`w-12 h-12 rounded-lg flex items-center justify-center transition-all duration-500 hover:scale-110 hover:rotate-6 ${
                       isDark 
                         ? item.color === "gold" ? "bg-[#D4AF37]/20" : "bg-[#7C3AED]/20"
-                        : "bg-primary/10"
+                        : item.color === "gold" ? "bg-[#6D8196]/15" : "bg-[#5A6B8A]/15"
                     }`}>
-                      <item.icon className={`h-6 w-6 ${isDark ? (item.color === "gold" ? "text-[#D4AF37]" : "text-[#7C3AED]") : "text-primary"}`} />
+                      <item.icon className={`h-6 w-6 ${isDark ? (item.color === "gold" ? "text-[#D4AF37]" : "text-[#7C3AED]") : item.color === "gold" ? "text-[#6D8196]" : "text-[#5A6B8A]"}`} />
                     </div>
-                    <h2 className={`font-heading text-2xl md:text-3xl font-bold ${isDark ? "text-white" : "text-foreground"}`}>{item.title}</h2>
+                    <h2 className={`font-heading text-2xl md:text-3xl font-bold ${isDark ? "text-white" : "text-[#6D8196]"}`}>{item.title}</h2>
                   </div>
-                  <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-muted-foreground"}`}>
+                  <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-[#4A5570]"}`}>
                     {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+                   </p>
+                 </div>
+               ))}
+             </div>
+           </div>
+         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/80" : "bg-[#6D8196]/5"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/80 to-[#1c2f5e]/50" : "bg-gradient-to-b from-[#6D8196]/5 to-[#7C3AED]/5"}`} />
-          </div>
-        </div>
-
-        {/* Founders Section - Merged and Enhanced */}
+        {/* Founders Section - Deep Teal */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e]/30 via-[#2a4b88]/30 to-[#6D8196]/30" 
-            : "bg-gradient-to-br from-[#6D8196]/8 via-[#7C3AED]/8 to-[#D4AF37]/8"
+            ? "bg-[#1F2936]" 
+            : "bg-[#B8C7D1]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-0 right-1/3 w-80 h-80 rounded-full transition-all duration-1000 ${isDark ? "bg-[#FDE68A]/10" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
-            <div className={`absolute bottom-0 left-1/3 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
+            <div className={`absolute top-0 right-1/3 w-80 h-80 rounded-full transition-all duration-1000 ${isDark ? "bg-[#FDE68A]/10" : "bg-[#6D8196]/10"} blur-3xl animate-pulse`} />
+            <div className={`absolute bottom-0 left-1/3 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#5A6B8A]/10"} blur-3xl animate-pulse`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="text-center mb-12 animate-fade-in-up">
-              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                 Meet Our Founders
               </h2>
-              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto" />
+              <div className="h-1 w-20 bg-gradient-to-r from-[#6D8196] to-[#5A6B8A] rounded-full mx-auto" />
             </div>
             
-            <div className="grid lg:grid-cols-2 gap-12">
+            <div className="flex justify-center">
               {/* Vidhi's Card */}
-              <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.1s" }}>
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 rounded-full bg-gradient-to-br from-[#D4AF37]/20 to-[#FDE68A]/20 blur-2xl" />
+              <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up max-w-2xl ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/80 hover:bg-white/95"}`} style={{ animationDelay: "0.1s" }}>
+                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 rounded-full bg-gradient-to-br from-[#6D8196]/20 to-[#5A6B8A]/20 blur-2xl" />
                 <div className="flex items-start gap-6">
-                  <div className={`relative w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
+                  <div className={`relative w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 ${isDark ? "bg-white/10" : "bg-white/60"} border border-white/20`}>
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="text-center">
-                        <Users className={`h-10 w-10 mx-auto mb-2 ${isDark ? "text-white/60" : "text-muted-foreground/60"}`} />
-                        <p className={`text-[10px] ${isDark ? "text-white/60" : "text-muted-foreground/60"}`}>Vidhi Kapoor</p>
+                        <Users className={`h-10 w-10 mx-auto mb-2 ${isDark ? "text-white/60" : "text-[#6D8196]/60"}`} />
+                        <p className={`text-[10px] ${isDark ? "text-white/60" : "text-[#6D8196]/60"}`}>Vidhi Kapoor</p>
                       </div>
                     </div>
                   </div>
                   <div className="flex-1">
                     <div className="flex flex-wrap gap-2 mb-3">
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#7C3AED]/20 text-[#7C3AED]" : "bg-[#7C3AED]/10 text-[#7C3AED]"}`}>ACCA Affiliate</span>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#FDE68A]/20 text-[#FDE68A]" : "bg-[#FDE68A]/10 text-[#FDE68A]"}`}>Big Four</span>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#7C3AED]/20 text-[#7C3AED]" : "bg-[#6D8196]/15 text-[#6D8196]"}`}>ACCA Affiliate</span>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#FDE68A]/20 text-[#FDE68A]" : "bg-[#5A6B8A]/15 text-[#5A6B8A]"}`}>Big Four</span>
                     </div>
-                    <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-foreground"}`}>
+                    <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-[#4A5570]"}`}>
                       An ACCA affiliate currently working in one of the Big Four firms, Vidhi brings a wealth of professional knowledge and firsthand experience to our community.
                     </p>
                   </div>
                 </div>
               </div>
-
-              {/* Tushita's Card */}
-              <div className={`relative p-8 rounded-2xl backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/60 hover:bg-white/80"}`} style={{ animationDelay: "0.2s" }}>
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 rounded-full bg-gradient-to-br from-[#7C3AED]/20 to-[#D4AF37]/20 blur-2xl" />
-                <div className="flex items-start gap-6">
-                  <div className={`relative w-32 h-32 rounded-2xl overflow-hidden flex-shrink-0 ${isDark ? "bg-white/10" : "bg-white/50"} border border-white/20`}>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="text-center">
-                        <Users className={`h-10 w-10 mx-auto mb-2 ${isDark ? "text-white/60" : "text-muted-foreground/60"}`} />
-                        <p className={`text-[10px] ${isDark ? "text-white/60" : "text-muted-foreground/60"}`}>Tushita Gupta</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#7C3AED]/20 text-[#7C3AED]" : "bg-[#7C3AED]/10 text-[#7C3AED]"}`}>ACCA Affiliate</span>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#D4AF37]/20 text-[#D4AF37]" : "bg-[#D4AF37]/10 text-[#D4AF37]"}`}>Ex-Big Four</span>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${isDark ? "bg-[#67E8F9]/20 text-[#67E8F9]" : "bg-[#0ea5a0]/10 text-[#0ea5a0]"}`}>Trader</span>
-                    </div>
-                    <p className={`text-lg leading-relaxed ${isDark ? "text-white/90" : "text-foreground"}`}>
-                      An ex-Big Four professional now active stock market trader and ACCA educator, providing unique insights into practical applications of the ACCA qualification.
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/30" : "bg-[#7C3AED]/8"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/30 to-[#1c2f5e]/40" : "bg-gradient-to-b from-[#7C3AED]/8 to-[#6D8196]/15"}`} />
-          </div>
-        </div>
-
-        {/* Why Choose Us Section */}
+        {/* Why Choose Us Section - Soft Lavender */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e]/40 via-[#2a4b88]/40 to-[#6D8196]/40" 
-            : "bg-gradient-to-br from-[#6D8196]/15 via-[#7C3AED]/15 to-[#D4AF37]/15"
+            ? "bg-[#1A2535]" 
+            : "bg-[#C5CAD3]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-1/4 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl`} />
-            <div className={`absolute bottom-1/4 right-0 w-80 h-80 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#7C3AED]/10"} blur-3xl`} />
+            <div className={`absolute top-1/4 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#6D8196]/15"} blur-3xl`} />
+            <div className={`absolute bottom-1/4 right-0 w-80 h-80 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#5A6B8A]/15"} blur-3xl`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="text-center mb-12 animate-fade-in-up">
-              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                 Why Choose Us
               </h2>
-              <p className={`text-lg ${isDark ? "text-white/80" : "text-muted-foreground"}`}>Unlock the AccawithVidhi Benefits</p>
-              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto mt-4" />
+              <p className={`text-lg ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>Unlock the AccawithVidhi Benefits</p>
+              <div className="h-1 w-20 bg-gradient-to-r from-[#6D8196] to-[#5A6B8A] rounded-full mx-auto mt-4" />
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
-                { icon: BookOpen, title: "Test Series", description: "Comprehensive Practice to make you Exam Ready", color: "gold" },
-                { icon: ClipboardList, title: "Planners", description: "Daily accountability planner to prepare efficiently", color: "purple" },
-                { icon: GraduationCap, title: "Courses", description: "Expert-led classes to help you excel in exams", color: "teal" },
-                { icon: FileCheck, title: "Mock Evaluation", description: "Detailed feedback to identify strengths and areas for improvement", color: "gold" },
-                { icon: Phone, title: "Consultation Call", description: "Feeling stuck? Consult us", color: "purple" },
+                { icon: BookOpen, title: "Test Series", description: "Comprehensive Practice to make you Exam Ready", color: "purple" },
+                { icon: ClipboardList, title: "Planners", description: "Daily accountability planner to prepare efficiently", color: "gold" },
+                { icon: GraduationCap, title: "Courses", description: "Expert-led classes to help you excel in exams", color: "cream" },
+                { icon: FileCheck, title: "Mock Evaluation", description: "Detailed feedback to identify strengths and areas for improvement", color: "purple" },
+                { icon: Phone, title: "Consultation Call", description: "Feeling stuck? Consult us", color: "gold" },
               ].map((service, index) => (
                 <div
                   key={service.title}
                   className={`p-6 rounded-xl transition-all duration-500 hover:scale-105 hover:-translate-y-2 backdrop-blur-sm animate-fade-in-up ${
-                    isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/70 hover:bg-white/90"
+                    isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/80 hover:bg-white/95"
                   }`}
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
@@ -585,21 +430,25 @@ export function HomePage() {
                     isDark 
                       ? service.color === "gold" ? "bg-[#D4AF37]/20" 
                       : service.color === "purple" ? "bg-[#7C3AED]/20" 
-                      : "bg-[#67E8F9]/20"
-                      : "bg-[#6D8196]/20"
+                      : "bg-[#FDE68A]/20"
+                      : service.color === "gold" ? "bg-[#6D8196]/15" 
+                      : service.color === "purple" ? "bg-[#5A6B8A]/15" 
+                      : "bg-[#FFE8B8]/30"
                   }`}>
                     <service.icon className={`h-7 w-7 ${
                       isDark 
                         ? service.color === "gold" ? "text-[#D4AF37]" 
                         : service.color === "purple" ? "text-[#7C3AED]" 
                         : "text-[#67E8F9]"
-                        : "text-[#6D8196]"
+                        : service.color === "gold" ? "text-[#6D8196]" 
+                        : service.color === "purple" ? "text-[#5A6B8A]" 
+                        : "text-[#4A5570]"
                     }`} />
                   </div>
-                  <h3 className={`font-heading text-xl font-semibold mb-2 transition-all duration-300 ${isDark ? "text-white" : "text-foreground"}`}>
+                  <h3 className={`font-heading text-xl font-semibold mb-2 transition-all duration-300 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                     {service.title}
                   </h3>
-                  <p className={`text-sm ${isDark ? "text-white/80" : "text-muted-foreground"}`}>
+                  <p className={`text-sm ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
                     {service.description}
                   </p>
                 </div>
@@ -608,30 +457,23 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/40" : "bg-[#D4AF37]/15"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/40 to-[#1c2f5e]/60" : "bg-gradient-to-b from-[#D4AF37]/15 to-[#7C3AED]/20"}`} />
-          </div>
-        </div>
-
-        {/* Testimonials Section */}
+        {/* Testimonials Section - Warm Rose */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e]/60 via-[#2a4b88]/60 to-[#6D8196]/60" 
-            : "bg-gradient-to-br from-[#6D8196]/20 via-[#7C3AED]/20 to-[#D4AF37]/20"
+            ? "bg-[#232B36]" 
+            : "bg-[#D5DDE5]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-0 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#7C3AED]/10"} blur-3xl animate-pulse`} />
-            <div className={`absolute bottom-0 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl animate-pulse`} />
+            <div className={`absolute top-0 left-1/4 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#6D8196]/10"} blur-3xl animate-pulse`} />
+            <div className={`absolute bottom-0 right-1/4 w-56 h-56 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#5A6B8A]/10"} blur-3xl animate-pulse`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="text-center mb-12 animate-fade-in-up">
-              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                 Testimonials
               </h2>
-              <p className={`text-lg ${isDark ? "text-white/80" : "text-muted-foreground"}`}>What students think of AccawithVidhi</p>
-              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto mt-4" />
+              <p className={`text-lg ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>What students think of AccawithVidhi</p>
+              <div className="h-1 w-20 bg-gradient-to-r from-[#6D8196] to-[#5A6B8A] rounded-full mx-auto mt-4" />
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
@@ -645,15 +487,15 @@ export function HomePage() {
                 <div
                   key={index}
                   className={`p-6 rounded-xl relative backdrop-blur-sm transition-all duration-500 hover:scale-[1.02] animate-fade-in-up ${
-                    isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/70 hover:bg-white/90"
+                    isDark ? "bg-white/5 hover:bg-white/10" : "bg-white/80 hover:bg-white/95"
                   }`}
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className={`text-5xl font-serif absolute top-4 left-4 ${isDark ? "text-[#D4AF37]/20" : "text-[#6D8196]/15"}`}>"</div>
-                  <p className={`text-sm leading-relaxed ${isDark ? "text-white/90" : "text-foreground"} relative z-10`}>
+                  <p className={`text-sm leading-relaxed ${isDark ? "text-white/90" : "text-[#4A5570]"} relative z-10`}>
                     {testimonial.text}
                   </p>
-                  <div className={`mt-4 pt-4 border-t ${isDark ? "border-white/10" : "border-gray-200"}`}>
+                  <div className={`mt-4 pt-4 border-t ${isDark ? "border-white/10" : "border-[#6D8196]/20"}`}>
                     <p className={`font-semibold ${isDark ? "text-[#D4AF37]" : "text-[#6D8196]"}`}>{testimonial.name}</p>
                   </div>
                 </div>
@@ -662,32 +504,25 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* Section Divider */}
-        <div className={`relative h-16 ${isDark ? "bg-[#1c2f5e]/60" : "bg-[#7C3AED]/20"}`}>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className={`w-full h-full ${isDark ? "bg-gradient-to-b from-[#1c2f5e]/60 to-[#1c2f5e]/70" : "bg-gradient-to-b from-[#7C3AED]/20 to-[#6D8196]/25"}`} />
-          </div>
-        </div>
-
-        {/* FAQ Section */}
+        {/* FAQ Section - Soft Blue Gray */}
         <section className={`w-full py-20 relative overflow-hidden transition-all duration-700 ${
           isDark 
-            ? "bg-gradient-to-br from-[#1c2f5e]/70 via-[#2a4b88]/70 to-[#6D8196]/70" 
-            : "bg-gradient-to-br from-[#6D8196]/25 via-[#7C3AED]/25 to-[#D4AF37]/25"
+            ? "bg-[#1C2633]" 
+            : "bg-[#E0E6EC]"
         }`}>
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className={`absolute top-1/2 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#D4AF37]/10"} blur-3xl`} />
-            <div className={`absolute top-1/2 right-0 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#7C3AED]/10"} blur-3xl`} />
+            <div className={`absolute top-1/2 left-0 w-64 h-64 rounded-full transition-all duration-1000 ${isDark ? "bg-[#D4AF37]/10" : "bg-[#6D8196]/15"} blur-3xl`} />
+            <div className={`absolute top-1/2 right-0 w-72 h-72 rounded-full transition-all duration-1000 ${isDark ? "bg-[#7C3AED]/10" : "bg-[#5A6B8A]/15"} blur-3xl`} />
           </div>
           <div className="mx-auto max-w-7xl px-4 relative z-10">
             <div className="text-center mb-12 animate-fade-in-up">
-              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-foreground"}`}>
+              <h2 className={`font-heading text-3xl md:text-4xl font-bold mb-4 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                 Know Your Doubts
               </h2>
-              <p className={`text-lg ${isDark ? "text-white/80" : "text-muted-foreground"}`}>Frequently Asked Questions</p>
-              <div className="h-1 w-20 bg-gradient-to-r from-[#D4AF37] to-[#FDE68A] rounded-full mx-auto mt-4" />
+              <p className={`text-lg ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>Frequently Asked Questions</p>
+              <div className="h-1 w-20 bg-gradient-to-r from-[#6D8196] to-[#5A6B8A] rounded-full mx-auto mt-4" />
             </div>
-            <div className={`max-w-3xl mx-auto rounded-2xl backdrop-blur-sm ${isDark ? "bg-white/5" : "bg-white/50"}`}>
+            <div className={`max-w-3xl mx-auto rounded-2xl backdrop-blur-sm ${isDark ? "bg-white/5" : "bg-white/80"}`}>
               <Accordion type="single" collapsible className="w-full p-4">
                 {[
                   { q: "How to get started with ACCA?", a: "Getting started with ACCA is simple! First, register with ACCA as a student. Then, explore our comprehensive study materials, planners, and courses designed to help you succeed at every stage of your ACCA journey." },
@@ -697,10 +532,10 @@ export function HomePage() {
                   { q: "Is it beneficial to take exemptions?", a: "Exemptions can be beneficial if you have relevant qualifications, as they allow you to focus on advanced papers. However, consider your career goals and ensure you have strong foundational knowledge before opting for exemptions." },
                 ].map((item, index) => (
                   <AccordionItem key={index} value={String(index)} className="border-white/10">
-                    <AccordionTrigger className={`text-left transition-all duration-300 hover:translate-x-2 ${isDark ? "text-white" : "text-foreground"}`}>
+                    <AccordionTrigger className={`text-left transition-all duration-300 hover:translate-x-2 ${isDark ? "text-white" : "text-[#6D8196]"}`}>
                       {item.q}
                     </AccordionTrigger>
-                    <AccordionContent className={`text-sm ${isDark ? "text-white/80" : "text-muted-foreground"}`}>
+                    <AccordionContent className={`text-sm ${isDark ? "text-white/80" : "text-[#4A5570]"}`}>
                       {item.a}
                     </AccordionContent>
                   </AccordionItem>

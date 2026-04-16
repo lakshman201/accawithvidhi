@@ -23,6 +23,30 @@ const StudyHubLandingPage = lazy(async () => {
   const m = await import("@/pages/StudyHubPage");
   return { default: m.StudyHubLandingPage };
 });
+const PlannersPage = lazy(async () => {
+  const m = await import("@/pages/PlannersPage");
+  return { default: m.PlannersPage };
+});
+const TestSeriesPage = lazy(async () => {
+  const m = await import("@/pages/TestSeriesPage");
+  return { default: m.TestSeriesPage };
+});
+const MockEvaluationPage = lazy(async () => {
+  const m = await import("@/pages/MockEvaluationPage");
+  return { default: m.MockEvaluationPage };
+});
+const ConsultationCallPage = lazy(async () => {
+  const m = await import("@/pages/ConsultationCallPage");
+  return { default: m.ConsultationCallPage };
+});
+const CoursesPageNew = lazy(async () => {
+  const m = await import("@/pages/CoursesPageNew");
+  return { default: m.CoursesPageNew };
+});
+const AboutUsPage = lazy(async () => {
+  const m = await import("@/pages/AboutUsPage");
+  return { default: m.AboutUsPage };
+});
 const StudyHubPage = lazy(async () => {
   const m = await import("@/pages/StudyHubPage");
   return { default: m.StudyHubPage };
@@ -50,6 +74,12 @@ function App() {
         <Routes>
           <Route element={<MarketingLayout />}>
             <Route index element={<HomePage />} />
+            <Route path="planners" element={<PlannersPage />} />
+            <Route path="test-series" element={<TestSeriesPage />} />
+            <Route path="mock-evaluation" element={<MockEvaluationPage />} />
+            <Route path="consultation-call" element={<ConsultationCallPage />} />
+            <Route path="courses-new" element={<CoursesPageNew />} />
+            <Route path="about-us" element={<AboutUsPage />} />
             <Route path="courses" element={<CoursesPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />
